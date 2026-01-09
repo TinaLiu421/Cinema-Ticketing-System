@@ -1,0 +1,113 @@
+.seat {
+    cursor: pointer;
+    transition: fill 0.3s ease, stroke 0.3s ease, filter 0.3s ease;
+}
+
+.seat:hover {
+    filter: brightness(1.15) drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+}
+
+.seat.selected {
+    fill: #c026d3 !important;  /* 品红色 */
+    stroke: #a21caf !important;  /* 深品红色 */
+    stroke-width: 3;
+}
+
+/* Event Detail Page Styles */
+.event-detail-page .poster-section img {
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.event-detail-page .poster-section:hover img {
+    transform: scale(1.02);
+}
+
+.event-detail-page .price-option {
+    transition: all 0.2s ease;
+}
+
+.event-detail-page .price-option:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.event-detail-page .price-option.selected {
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+}
+
+.seat.selected:hover {
+    fill: #d946ef !important;  /* 更亮的品红色 */
+    stroke: #c026d3 !important;
+}
+
+.seat.booked {
+    fill: #f87171 !important;
+    stroke: #dc2626 !important;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.seat.booked:hover {
+    filter: none;
+}
+
+/* 推荐价位座位的脉冲动画 */
+.seat.recommended {
+    animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+    }
+    50% {
+        filter: drop-shadow(0 0 15px currentColor) drop-shadow(0 3px 10px rgba(0,0,0,0.4));
+    }
+}
+
+.tooltip {
+    position: fixed;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%);
+    color: white;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    max-width: 280px;
+    line-height: 1.6;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seat.disabled {
+    fill: #9ca3af;
+    stroke: #6b7280;
+    cursor: not-allowed;
+}
+
+.tooltip {
+    position: fixed;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%);
+    color: white;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    max-width: 280px;
+    line-height: 1.6;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stage {
+    fill: #f3f4f6;
+    stroke: #9ca3af;
+    stroke-width: 2;
+}
